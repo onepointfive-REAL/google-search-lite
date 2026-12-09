@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,109 +9,110 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Roboto, Arial, sans-serif;
-  background:#fff;
-  color:#202124;
-  margin:0;
-  padding:0;
-  text-align:center;
+  background: #fff;
+  color: #202124;
+  margin: 0;
+  padding: 0;
+  text-align: center;
 }
 
 /* Header */
 header {
-  margin-top:70px;
+  margin-top: 70px;
+  width: 100%;
 }
+
 header img {
-  width:272px;
-  margin-bottom:30px;
+  width: 272px;
+  max-width: 90%;
+  margin-bottom: 30px;
 }
 
 /* Search */
 .search-box {
-  max-width:400px;
-  margin:0 auto 30px auto;
+  width: calc(100% - 30px);
+  max-width: 400px;
+  margin: 0 auto 30px auto;
 }
 
 #searchbox {
-  width:100%;
-  padding:10px 16px;
-  font-size:18px;
-  border:1px solid #dfe1e5;
-  border-radius:24px;
-  outline:none;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 18px;
+  border: 1px solid #dfe1e5;
+  border-radius: 24px;
+  outline: none;
   font-family: Roboto, Arial, sans-serif;
+}
+
+#searchbox:focus {
+  border-color: #bfc3c9;
 }
 
 #searchbtn {
-  margin-top:20px;
-  padding:10px 22px;
-  font-size:16px;
-  background:#f8f9fa;
-  border:1px solid #dadce0;
-  border-radius:4px;
-  cursor:pointer;
+  margin-top: 20px;
+  padding: 10px 22px;
+  font-size: 16px;
+  background: #f8f9fa;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  cursor: pointer;
   font-family: Roboto, Arial, sans-serif;
 }
 
-/* Results */
+/* Results container */
 .gcse-searchresults-only {
-  max-width:650px;
-  margin:0 auto;
-  text-align:left;
+  display: block !important;
+  width: calc(100% - 30px) !important;
+  max-width: 650px !important;
+  margin: 0 auto !important;
+  text-align: left !important;
+  float: none !important;
 }
 
+/* Center Google's internal containers */
+.gsc-control-cse,
+.gsc-control-wrapper-cse {
+  width: 100% !important;
+  max-width: 650px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.gsc-results-wrapper-visible {
+  width: 100% !important;
+  max-width: 650px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  float: none !important;
+}
+
+/* Individual results */
 .gsc-webResult {
-  margin-bottom:12px !important;
-  padding-bottom:12px !important;
-  border-bottom:1px solid #e0e0e0 !important;
+  margin-bottom: 12px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid #e0e0e0 !important;
 }
 
 .gs-title a {
-  font-size:18px !important;
-  color:#1a0dab !important;
-  text-decoration:none !important;
+  font-size: 18px !important;
+  color: #1a0dab !important;
+  text-decoration: none !important;
 }
 
 .gs-title a:hover {
-  text-decoration:underline !important;
+  text-decoration: underline !important;
 }
 
-.gs-visibleUrl {
-  font-size:14px !important;
-  color:#006621 !important;
-  margin-bottom:4px !important;
-}
-
-.gs-snippet {
-  font-size:14px !important;
-  color:#4d5156 !important;
-}
-
-/* Pagination */
-.gsc-cursor-box {
-  text-align:center !important;
-  margin-top:20px !important;
-}
-
-.gsc-cursor-page {
-  padding:8px 14px !important;
-  margin:0 5px !important;
-  border-radius:4px !important;
-  border:1px solid #dadce0 !important;
-  background:#f8f9fa !important;
-  cursor:pointer !important;
-}
-
-/* Footer */
-footer {
-  margin-top:50px;
-  font-size:12px;
-  color:#70757a;
-  padding-bottom:30px;
-}
-    
-/* ---- Titles ---- */
+/* Titles */
 .gsc-webResult .gs-title a,
 .gsc-webResult .gs-title a * {
   font-family: Roboto, Arial, sans-serif !important;
@@ -120,7 +122,27 @@ footer {
   text-decoration: none !important;
 }
 
-/* ---- Snippets ---- */
+/* URLs */
+.gs-visibleUrl {
+  font-size: 14px !important;
+  color: #006621 !important;
+  margin-bottom: 4px !important;
+}
+
+.gsc-webResult .gs-visibleUrl,
+.gsc-webResult .gs-visibleUrl * {
+  font-family: Roboto, Arial, sans-serif !important;
+  font-size: 14px !important;
+  color: #006621 !important;
+  font-weight: 400 !important;
+}
+
+/* Snippets */
+.gs-snippet {
+  font-size: 14px !important;
+  color: #4d5156 !important;
+}
+
 .gsc-webResult .gs-snippet,
 .gsc-webResult .gs-snippet * {
   font-family: Roboto, Arial, sans-serif !important;
@@ -130,16 +152,7 @@ footer {
   line-height: 1.58 !important;
 }
 
-/* ---- URLs ---- */
-.gsc-webResult .gs-visibleUrl,
-.gsc-webResult .gs-visibleUrl * {
-  font-family: Roboto, Arial, sans-serif !important;
-  font-size: 14px !important;
-  color: #006621 !important;
-  font-weight: 400 !important;
-}
-
-/* ---- Kill bold without shrinking ---- */
+/* Remove bold without shrinking */
 .gsc-webResult b,
 .gsc-webResult strong {
   font-weight: 400 !important;
@@ -147,47 +160,70 @@ footer {
   font-size: inherit !important;
 }
 
-/* ---- Pagination text ---- */
+/* Pagination */
+.gsc-cursor-box {
+  text-align: center !important;
+  margin-top: 20px !important;
+}
+
+.gsc-cursor-page {
+  padding: 8px 14px !important;
+  margin: 0 5px !important;
+  border-radius: 4px !important;
+  border: 1px solid #dadce0 !important;
+  background: #f8f9fa !important;
+  cursor: pointer !important;
+}
+
 .gsc-cursor-page,
 .gsc-cursor-current-page {
   font-family: Roboto, Arial, sans-serif !important;
   font-weight: 400 !important;
 }
-    
-/* Remove all bottom Google branding */
-.gcsc-more-maybe-branding-root {
-  display: none !important;
-  height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-/* Hide mobile "Search for ... on Google" suggestion */
-.gcsc-find-more-on-google-text,
-.gcsc-find-more-on-google-query {
-  display: none !important;
-}
 
-/* Hide the Google branding / logo below results */
+/* Remove bottom Google branding */
+.gcsc-more-maybe-branding-root,
 .gcsc-branding {
   display: none !important;
   height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-/* Hide mobile "Search for ... on Google" suggestion */
-.gcsc-find-more-on-google-text,
-.gcsc-find-more-on-google-query {
-  display: none !important;
-}
 
-/* Hide full mobile "Search for ... on Google" suggestion */
+/* Hide mobile Google suggestions */
+.gcsc-find-more-on-google-text,
+.gcsc-find-more-on-google-query,
 .gcsc-find-more-on-google-root {
   display: none !important;
   height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
- </style>
+
+/* Footer */
+footer {
+  width: 100%;
+  margin-top: 50px;
+  font-size: 12px;
+  color: #70757a;
+  padding-bottom: 30px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  header {
+    margin-top: 45px;
+  }
+
+  .gcse-searchresults-only {
+    width: calc(100% - 24px) !important;
+  }
+
+  .gsc-control-cse {
+    padding: 0 !important;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -209,7 +245,7 @@ footer {
 /* --- Submit search --- */
 function doSearch() {
   var q = document.getElementById('searchbox').value;
-  if (!q) return;
+  if (!q.trim()) return;
 
   location.href =
     '?q=' + encodeURIComponent(q) +
@@ -220,33 +256,41 @@ function doSearch() {
 /* --- Fill input from ?q= --- */
 (function () {
   var m = location.search.match(/[?&]q=([^&]+)/);
+
   if (m) {
     document.getElementById('searchbox').value =
-      decodeURIComponent(m[1].replace(/\+/g,' '));
+      decodeURIComponent(m[1].replace(/\+/g, ' '));
   }
 })();
 </script>
 
 <script>
-/* --- Sync input with CSE (polling) --- */
+/* --- Sync input with CSE --- */
 (function () {
   var lastQ = null;
 
   function getGscQuery() {
     var h = location.hash;
     var m = h.match(/gsc\.q=([^&]+)/);
+
     if (m) {
-      return decodeURIComponent(m[1].replace(/\+/g,' '));
+      return decodeURIComponent(m[1].replace(/\+/g, ' '));
     }
+
     return null;
   }
 
   function syncInput() {
     var q = getGscQuery();
+
     if (q && q !== lastQ) {
       lastQ = q;
+
       var box = document.getElementById('searchbox');
-      if (box) box.value = q;
+
+      if (box) {
+        box.value = q;
+      }
     }
   }
 
@@ -259,9 +303,11 @@ function doSearch() {
 /* --- Load CSE --- */
 (function () {
   var cx = '101dd4ea922d245aa';
+
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://cse.google.com/cse.js?cx=' + cx;
+
   document.body.appendChild(s);
 })();
 </script>
